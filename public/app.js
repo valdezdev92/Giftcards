@@ -1,0 +1,89 @@
+const byId = id => document.getElementById(id);
+const form = byId('form');
+const card = byId('card');
+const sample = byId('message').textContent;
+const result = byId('result');
+let shareUrl;
+let qrBlob;
+
+function render({ recipient, sender, message, theme }) {
+  card.dataset.theme = theme;
+  byId('to').textContent = recipient ? 'Para ' + recipient : 'Para alguien especial';
+  byId('message').textContent = message || sample;
+  byId('from').textContent = sender ? 'Con cariño, ' + sender : '';
+}
+
+for (let i = 0; i < 32; i++) {
+  const flake = document.createElement('span');
+  flake.style.left = ((i * 37) % 100) + '%';
+  flake.style.setProperty('--duration', (6 + i % 8) + 's');
+  flake.style.setProperty('--delay', (-i * .73) + 's');
+  flake.style.setProperty('--size', (2 + i % 4) + 'px');
+  card.querySelector('.snow').append(flake);
+}
+
+function values() {
+  return Object.fromEntries([...new FormData(form)].map(([key, value]) => [key, value.trim()]));
+}
+
+async function loadCard() {
+  document.body.classList.add('recipient');
+  card.hidden = true;
+  try {
+    const response = await fetch('/api/cards' + location.pathname.slice(2));
+    if (!response.ok) throw new Error();
+    const data = await response.json();
+    render(data);
+    document.title = '¡Feliz Navidad, ' + data.recipient + '! · Giftcards';
+    card.hidden = false;
+  } catch {
+    const error = byId('card-error');
+    error.textContent = 'No pudimos abrir esta tarjeta. Revisa el enlace o vuelve a escanear el QR.';
+    error.hidden = false;
+  }
+}
+
+if (location.pathname.startsWith('/c/')) loadCard();
+
+form.addEventListener('input', () => render(values()));
+form.addEventListener('submit', async event => {
+  event.preventDefault();
+  const submit = form.querySelector('button');
+  const status = byId('status');
+  submit.disabled = true;
+  status.textContent = 'Creando tarjeta…';
+  try {
+    const response = await fetch('/api/cards', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(values())
+    });
+    if (!response.ok) throw new Error();
+    const data = await response.json();
+    shareUrl = data.url;
+    if (qrBlob) URL.revokeObjectURL(qrBlob);
+    qrBlob = URL.createObjectURL(new Blob([data.qr], { type: 'image/svg+xml' }));
+    byId('qr').src = qrBlob;
+    byId('download').href = qrBlob;
+    byId('open').href = data.path;
+    byId('share-status').textContent = '';
+    status.textContent = '';
+    result.hidden = false;
+    byId('result-title').focus();
+  } catch {
+    status.textContent = 'No pudimos crear la tarjeta. Revisa los campos y vuelve a intentarlo.';
+  } finally {
+    submit.disabled = false;
+  }
+});
+
+byId('copy').addEventListener('click', async () => {
+  try {
+    await navigator.clipboard.writeText(shareUrl);
+    byId('share-status').textContent = 'Enlace copiado.';
+  } catch {
+    byId('share-status').textContent = shareUrl;
+  }
+});
+
+byId('print').addEventListener('click', () => window.print());

@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#f8f4eb">
+<title>Giftcards · Tarjetas de Navidad</title>
+<link rel="stylesheet" href="/style.css">
+<script src="/app.js" defer></script>
+</head>
+<body>
+<header class="top"><a href="/" class="brand"><span aria-hidden="true">✦</span> Giftcards</a></header>
+<main id="main">
+  <div class="intro" id="intro">
+    <h1>Un detalle de <em>Navidad</em></h1>
+    <p>Escribe una felicitación, dale tu estilo y comparte la sorpresa con un QR.</p>
+  </div>
+  <div class="workspace">
+    <section class="editor" id="editor" aria-labelledby="editor-title">
+      <h2 id="editor-title">Personaliza tu tarjeta</h2>
+      <form id="form">
+        <div class="names">
+          <label>Para<input name="recipient" maxlength="60" placeholder="Ej. Sofía" required></label>
+          <label>De<input name="sender" maxlength="60" placeholder="Tu nombre" required></label>
+        </div>
+        <label>Mensaje<textarea name="message" rows="4" maxlength="600" placeholder="Escribe aquí tu felicitación…" required></textarea></label>
+        <fieldset>
+          <legend>Estilo de la tarjeta</legend>
+          <div class="choices">
+            <label><input type="radio" name="theme" value="pine" checked><span><i></i>Bosque</span></label>
+            <label><input type="radio" name="theme" value="berry"><span><i></i>Cereza</span></label>
+            <label><input type="radio" name="theme" value="night"><span><i></i>Noche</span></label>
+          </div>
+        </fieldset>
+        <button class="primary" type="submit">Crear tarjeta y QR</button>
+        <p id="status" role="status"></p>
+      </form>
+    </section>
+    <section class="preview" aria-label="Tarjeta navideña">
+      <p class="preview-label" id="preview-label">Vista previa</p>
+      <article class="card" data-theme="pine" id="card">
+        <div class="snow" aria-hidden="true"></div>
+        <div class="card-content">
+          <div class="tree" aria-hidden="true"><b>✦</b><i></i><i></i><i></i><span></span></div>
+          <p class="to" id="to">Para alguien especial</p>
+          <h2>¡Feliz Navidad!</h2>
+          <p class="message" id="message">Gracias por hacer que cada día de trabajo sea un poquito más alegre. ¡Que tengas unas fiestas llenas de cariño!</p>
+          <p class="from" id="from"></p>
+        </div>
+      </article>
+    </section>
+  </div>
+  <section class="result" id="result" hidden aria-labelledby="result-title">
+    <div>
+      <h2 id="result-title" tabindex="-1">Tu tarjeta está lista</h2>
+      <p>Imprime el QR en blanco y negro. Déjale un margen blanco y prueba a escanearlo antes de regalarlo.</p>
+      <div class="actions">
+        <button type="button" id="copy">Copiar enlace</button>
+        <a id="open" target="_blank" rel="noopener">Abrir tarjeta</a>
+        <a id="download" download="giftcards-qr.svg">Descargar QR</a>
+        <button type="button" id="print">Imprimir QR</button>
+      </div>
+      <p id="share-status" role="status"></p>
+    </div>
+    <div class="qr"><img id="qr" alt="Código QR de la tarjeta"></div>
+  </section>
+  <p id="card-error" role="alert" hidden></p>
+</main>
+</body>
+</html>
