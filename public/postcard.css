@@ -340,3 +340,34 @@
 @keyframes envelope-label-exit {
   to { opacity: 0; }
 }
+
+.music-toggle {
+  position: absolute;
+  z-index: 3;
+  top: 15px;
+  right: 15px;
+  min-height: 44px;
+  padding: 8px 12px;
+  border: 1px solid rgb(240 211 162 / 58%);
+  border-radius: 8px;
+  color: #fff6e5;
+  background: #142921;
+  font-size: .875rem;
+  touch-action: manipulation;
+}
+
+.music-toggle:hover {
+  color: #fff6e5;
+  background: #142921;
+  filter: none;
+}
+
+.music-toggle:active {
+  background: #2d473a;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .music-toggle:hover {
+    background: #2d473a;
+  }
+}

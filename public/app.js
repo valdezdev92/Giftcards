@@ -2,6 +2,8 @@ const byId = id => document.getElementById(id);
 const form = byId('form');
 const card = byId('card');
 const envelope = byId('envelope');
+const music = byId('card-music');
+const musicToggle = byId('music-toggle');
 const sample = byId('message').textContent;
 const result = byId('result');
 let shareUrl;
@@ -39,6 +41,7 @@ async function loadCard() {
     const data = await response.json();
     render(data);
     document.title = '¡Feliz Navidad, ' + data.recipient + '! · Giftcards';
+    music.src = '/noche-de-paz.m4a';
     envelope.hidden = false;
   } catch {
     const error = byId('card-error');
@@ -51,8 +54,29 @@ async function loadCard() {
 
 if (location.pathname.startsWith('/c/')) loadCard();
 
+function playMusic() {
+  // Call play within the tap handler so mobile browsers recognize the user gesture.
+  music.play().catch(() => {
+    musicToggle.textContent = 'Activar música';
+  });
+}
+
+music.addEventListener('playing', () => {
+  musicToggle.textContent = 'Silenciar música';
+});
+
+music.addEventListener('pause', () => {
+  musicToggle.textContent = 'Activar música';
+});
+
+musicToggle.addEventListener('click', () => {
+  if (music.paused) playMusic();
+  else music.pause();
+});
+
 envelope.addEventListener('click', async () => {
   envelope.disabled = true;
+  playMusic();
 
   if (envelope.animate && matchMedia('(prefers-reduced-motion: no-preference)').matches) {
     envelope.classList.add('opening');
@@ -70,6 +94,7 @@ envelope.addEventListener('click', async () => {
   }
 
   envelope.hidden = true;
+  musicToggle.hidden = false;
   card.hidden = false;
   byId('greeting').focus({ preventScroll: true });
 }, { once: true });
