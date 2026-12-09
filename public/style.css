@@ -68,3 +68,35 @@ button:disabled{opacity:.6;cursor:wait}
 #suggest-status:empty {
   display: none;
 }
+
+.top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.top nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--ink);
+  font-weight: 650;
+  text-underline-offset: .2em;
+}
+
+.history-login { max-width: 450px; }
+.history-page #history-status { margin-bottom: 12px; color: var(--muted); }
+.history-page #history-status:empty { display: none; }
+.history-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.history-items {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 285px), 1fr));
+  gap: 14px;
+  padding: 0;
+  list-style: none;
+}
+.history-items li { display: grid; align-content: start; gap: 7px; padding: 18px; background: #fffcf6; border: 1px solid var(--line); border-radius: 13px; overflow-wrap: anywhere; }
+.history-items h3 { margin: 0; font: 600 1.4rem Georgia, serif; }
+.history-items .history-message { white-space: pre-wrap; margin-block: 4px 7px; line-height: 1.5; }
+.history-page button, .history-page .actions a { min-height: 44px; }

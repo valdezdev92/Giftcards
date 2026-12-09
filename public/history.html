@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Mis tarjetas · Giftcards</title>
+<link rel="stylesheet" href="/style.css">
+<script src="/history.js" defer></script>
+</head>
+<body>
+<header class="top"><a href="/" class="brand"><span aria-hidden="true">✦</span> Giftcards</a><nav aria-label="Navegación principal"><a href="/">Crear tarjeta</a></nav></header>
+<main class="history-page">
+  <div class="intro"><h1>Mis <em>tarjetas</em></h1><p>Vuelve a abrir tus felicitaciones y descarga el QR original.</p></div>
+  <p id="history-status" role="status">Cargando historial…</p>
+  <form class="editor history-login" id="history-login" hidden>
+    <label>Contraseña de propietario<input type="password" name="password" autocomplete="current-password" maxlength="256" required></label>
+    <button type="submit" class="primary">Ver mis tarjetas</button>
+  </form>
+  <section id="history-list" aria-label="Tarjetas guardadas" hidden>
+    <div class="history-toolbar"><h2>Tarjetas guardadas</h2><button type="button" id="history-logout">Cerrar sesión</button></div>
+    <ul id="history-items" class="history-items"></ul>
+    <button type="button" id="history-more" hidden>Ver más tarjetas</button>
+  </section>
+</main>
+</body>
+</html>

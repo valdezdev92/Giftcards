@@ -15,3 +15,7 @@ Cualquier persona con el enlace de una tarjeta puede verla. Los enlaces usan ide
 ## Sugerencias de mensajes
 
 En Coolify, agrega `OPENAI_API_KEY` como secreto disponible en tiempo de ejecución y vuelve a desplegar. `OPENAI_MODEL` es opcional y usa `gpt-5-mini` por defecto. El servidor solicita mensajes genéricos, sin enviar nombres, dedicatorias ni otros datos del formulario. El editor usa mensajes de muestra si falta la clave, falla la API o se alcanzan 60 solicitudes de IA en un día UTC.
+
+## Mis tarjetas
+
+Configura `GIFTCARDS_OWNER_PASSWORD` en Coolify (mínimo 12 caracteres, solo en tiempo de ejecución) y vuelve a desplegar. La sección muestra todas las tarjetas guardadas en la instalación, incluidas las anteriores a esta función. Los QR descargados conservan las URL originales.
