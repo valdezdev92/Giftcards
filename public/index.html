@@ -40,13 +40,21 @@
     </section>
     <section class="preview" aria-label="Tarjeta navideña">
       <p class="preview-label" id="preview-label">Vista previa</p>
+      <button class="envelope" id="envelope" type="button" aria-controls="card" hidden>
+        <span class="envelope-paper" aria-hidden="true">
+          <span class="envelope-letter"><span></span></span>
+          <span class="envelope-pocket"></span>
+          <span class="envelope-flap"><span class="envelope-seal"></span></span>
+        </span>
+        <span class="envelope-label">Abrir tarjeta</span>
+      </button>
       <article class="card" data-theme="pine" id="card">
         <div class="postcard-scene" aria-hidden="true">
           <img src="/christmas-tree.webp" alt="" width="900" height="600" fetchpriority="high">
           <div class="snow"></div>
         </div>
         <div class="card-content">
-          <h2>¡Feliz Navidad!</h2>
+          <h2 id="greeting" tabindex="-1">¡Feliz Navidad!</h2>
           <p class="to" id="to">Para alguien especial</p>
           <p class="message" id="message">Gracias por hacer que cada día de trabajo sea un poquito más alegre. ¡Que tengas unas fiestas llenas de cariño!</p>
           <p class="from" id="from"></p>

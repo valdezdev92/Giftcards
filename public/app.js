@@ -1,6 +1,7 @@
 const byId = id => document.getElementById(id);
 const form = byId('form');
 const card = byId('card');
+const envelope = byId('envelope');
 const sample = byId('message').textContent;
 const result = byId('result');
 let shareUrl;
@@ -38,7 +39,7 @@ async function loadCard() {
     const data = await response.json();
     render(data);
     document.title = '¡Feliz Navidad, ' + data.recipient + '! · Giftcards';
-    card.hidden = false;
+    envelope.hidden = false;
   } catch {
     const error = byId('card-error');
     error.textContent = 'No pudimos abrir esta tarjeta. Revisa el enlace o vuelve a escanear el QR.';
@@ -49,6 +50,29 @@ async function loadCard() {
 }
 
 if (location.pathname.startsWith('/c/')) loadCard();
+
+envelope.addEventListener('click', async () => {
+  envelope.disabled = true;
+
+  if (envelope.animate && matchMedia('(prefers-reduced-motion: no-preference)').matches) {
+    envelope.classList.add('opening');
+    const exit = envelope.animate([
+      { opacity: 1, offset: 0 },
+      { opacity: 1, offset: .62 },
+      { opacity: 0, offset: 1 }
+    ], { duration: 620, easing: 'linear', fill: 'forwards' });
+
+    try {
+      await exit.finished;
+    } catch {
+      // Reveal the card even if the animation is canceled.
+    }
+  }
+
+  envelope.hidden = true;
+  card.hidden = false;
+  byId('greeting').focus({ preventScroll: true });
+}, { once: true });
 
 form.addEventListener('input', () => render(values()));
 form.addEventListener('submit', async event => {
