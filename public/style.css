@@ -45,3 +45,26 @@ button:disabled{opacity:.6;cursor:wait}
 .qr img{display:block;width:156px;height:156px}
 @media(max-width:720px){.workspace{grid-template-columns:1fr}.intro{padding-top:26px}.result{grid-template-columns:1fr}.qr{justify-self:center}}
 @media print{body,.result{background:white}.top,.intro,.workspace,.result>div:first-child{display:none!important}main,.result{display:block;margin:0;padding:0;border:0}.qr{padding:0}.qr img{width:55mm;height:55mm}}
+
+.suggestion {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  margin-top: -7px;
+}
+
+.suggestion button {
+  min-height: 44px;
+  font-size: .875rem;
+  touch-action: manipulation;
+}
+
+#suggest-status {
+  color: var(--muted);
+  font-size: .875rem;
+}
+
+#suggest-status:empty {
+  display: none;
+}

@@ -100,6 +100,41 @@ envelope.addEventListener('click', async () => {
 }, { once: true });
 
 form.addEventListener('input', () => render(values()));
+const suggestButton = byId('suggest');
+let previousSample;
+
+suggestButton.addEventListener('click', async () => {
+  const field = form.elements.namedItem('message');
+  const original = field.value;
+  const status = byId('suggest-status');
+  suggestButton.disabled = true;
+  status.textContent = 'Buscando una felicitación…';
+
+  try {
+    const response = await fetch('/api/suggestions', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ previous: previousSample })
+    });
+    if (!response.ok) throw new Error();
+    const suggestion = await response.json();
+    if (field.value !== original) {
+      status.textContent = 'Conservamos el texto que estás escribiendo.';
+      return;
+    }
+    previousSample = suggestion.index;
+    field.value = suggestion.message;
+    render(values());
+    status.textContent = suggestion.source === 'ai'
+      ? 'Sugerencia de IA lista para editar.'
+      : 'Felicitación de muestra lista para editar.';
+  } catch {
+    status.textContent = 'No pudimos sugerir un mensaje. Inténtalo de nuevo.';
+  } finally {
+    suggestButton.disabled = false;
+  }
+});
+
 form.addEventListener('submit', async event => {
   event.preventDefault();
   const submit = form.querySelector('button');

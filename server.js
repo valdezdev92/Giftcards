@@ -16,6 +16,7 @@ const property = (maxLength) => ({ type: 'string', minLength: 1, maxLength });
 const themes = ['pine', 'berry', 'night'];
 
 app.register(require('@fastify/static'), { root: path.join(__dirname, 'public') });
+require('./suggestions')(app, db);
 app.get('/health', () => ({ status: 'ok' }));
 app.get('/c/:id', (_, reply) => reply.sendFile('index.html'));
 app.get('/api/cards/:id', (req, reply) => {

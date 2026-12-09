@@ -3,7 +3,7 @@ WORKDIR /app
 ENV NODE_ENV=production PORT=3000 DATA_DIR=/app/data PUBLIC_URL=https://instagra.click
 COPY package*.json ./
 RUN npm ci --omit=dev
-COPY server.js ./
+COPY server.js suggestions.js ./
 COPY public ./public
 RUN mkdir /app/data && chown node:node /app/data
 USER node
