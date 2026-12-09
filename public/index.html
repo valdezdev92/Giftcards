@@ -2,11 +2,12 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#f8f4eb">
 <title>Giftcards · Tarjetas de Navidad</title>
 <link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/postcard.css">
 <script src="/app.js" defer></script>
 </head>
 <body>
@@ -40,11 +41,13 @@
     <section class="preview" aria-label="Tarjeta navideña">
       <p class="preview-label" id="preview-label">Vista previa</p>
       <article class="card" data-theme="pine" id="card">
-        <div class="snow" aria-hidden="true"></div>
+        <div class="postcard-scene" aria-hidden="true">
+          <img src="/christmas-tree.webp" alt="" width="900" height="600" fetchpriority="high">
+          <div class="snow"></div>
+        </div>
         <div class="card-content">
-          <div class="tree" aria-hidden="true"><b>✦</b><i></i><i></i><i></i><span></span></div>
-          <p class="to" id="to">Para alguien especial</p>
           <h2>¡Feliz Navidad!</h2>
+          <p class="to" id="to">Para alguien especial</p>
           <p class="message" id="message">Gracias por hacer que cada día de trabajo sea un poquito más alegre. ¡Que tengas unas fiestas llenas de cariño!</p>
           <p class="from" id="from"></p>
         </div>
@@ -65,6 +68,7 @@
     </div>
     <div class="qr"><img id="qr" alt="Código QR de la tarjeta"></div>
   </section>
+  <p id="card-loading" role="status" hidden>Abriendo tu tarjeta…</p>
   <p id="card-error" role="alert" hidden></p>
 </main>
 </body>

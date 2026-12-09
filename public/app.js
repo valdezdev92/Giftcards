@@ -13,13 +13,14 @@ function render({ recipient, sender, message, theme }) {
   byId('from').textContent = sender ? 'Con cariño, ' + sender : '';
 }
 
-for (let i = 0; i < 32; i++) {
+const snow = card.querySelector('.snow');
+for (let i = 0; i < 20; i++) {
   const flake = document.createElement('span');
   flake.style.left = ((i * 37) % 100) + '%';
-  flake.style.setProperty('--duration', (6 + i % 8) + 's');
-  flake.style.setProperty('--delay', (-i * .73) + 's');
+  flake.style.top = ((i * 29) % 82) + '%';
+  flake.style.setProperty('--delay', (i % 6) * 110 + 'ms');
   flake.style.setProperty('--size', (2 + i % 4) + 'px');
-  card.querySelector('.snow').append(flake);
+  snow.append(flake);
 }
 
 function values() {
@@ -29,6 +30,8 @@ function values() {
 async function loadCard() {
   document.body.classList.add('recipient');
   card.hidden = true;
+  byId('card-loading').hidden = false;
+  document.querySelector('meta[name=theme-color]').content = '#162721';
   try {
     const response = await fetch('/api/cards' + location.pathname.slice(2));
     if (!response.ok) throw new Error();
@@ -40,6 +43,8 @@ async function loadCard() {
     const error = byId('card-error');
     error.textContent = 'No pudimos abrir esta tarjeta. Revisa el enlace o vuelve a escanear el QR.';
     error.hidden = false;
+  } finally {
+    byId('card-loading').hidden = true;
   }
 }
 
